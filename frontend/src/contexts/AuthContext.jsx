@@ -1,4 +1,4 @@
-import { createContext, useContext, useMemo, useState } from 'react';
+import { createContext, useCallback, useContext, useMemo, useState } from 'react';
 
 const AuthContext = createContext(null);
 
@@ -9,17 +9,17 @@ export function AuthProvider({ children }) {
     role: null,
   });
 
-  function login({ customer, token, role }) {
+  const login = useCallback(({ customer, token, role }) => {
     setSession({ customer, token, role });
-  }
+  }, []);
 
-  function logout() {
+  const logout = useCallback(() => {
     setSession({ customer: null, token: null, role: null });
-  }
+  }, []);
 
   const value = useMemo(
     () => ({ ...session, login, logout }),
-    [session],
+    [session, login, logout],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
