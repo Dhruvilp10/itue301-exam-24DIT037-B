@@ -67,15 +67,7 @@ Set `baseUrl` to `http://localhost:5000/api/v1`. Register a customer, log in, co
 
 Connect to the MongoDB URI in your local `.env`. Use the `swiftparcel` database. Verify the `customers`, `hubs`, and `parcels` collections. Insert at least three hub documents in `hubs`, including one with `isOperational: false`. To create an exam agent, update a test customer's `role` to `agent` in Compass; public registration must not grant that role.
 
-### Screenshots / report
 
-Save screenshots under `evidence/` and assemble them in `24DIT037_SetA_Report.pdf`:
-
-- Postman: successful registration/login with secrets and tokens hidden; successful booking/list/cancel; expected authorization/validation failures; three cache MISS and three HIT runs with timings.
-- MongoDB Compass: the three seeded hubs (including the inactive hub), customer role changed to `agent`, and saved parcel documents. Hide credentials and personal information.
-- Build output: production Vite output showing the separate AgentPanel chunk.
-- Chrome DevTools Network: Slow 3G enabled; show the AgentPanel chunk is absent before visiting `/agent` and downloaded after opening `/agent`.
-- Terminal logs: request logger response appears before `[NOTIFY] done` for a parcel booking.
 
 Keep actual measurements and screenshots as evidence; do not invent timings or claim a test passed without running it. The official submission also requires the public repository URL and final commit SHA plus the PDF, submitted through the faculty Google Form.
 
